@@ -33,6 +33,18 @@ namespace RPG.DATA
 
         }
 
+        public virtual List<E> GetAll() 
+        {
+            using var context = new RpgDbContext();
+            return context.Set<E>().ToList();
+        }
+
+        public virtual E? GetById(int id)
+        {
+            using var context = new RpgDbContext();
+            return context.Set<E>().Find(id);
+        }
+
 
         public virtual bool Insert(E entity, string user)
         {
