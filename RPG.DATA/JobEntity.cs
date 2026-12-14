@@ -22,8 +22,10 @@ namespace RPG.DATA
             base.OnModelCreating(modelbuilder);
             var entity = modelbuilder.Entity<JobEntity>();
 
-            entity.Property(e => e.Name).IsRequired(true).HasMaxLength(50);
+            entity.Property(e => e.Name).IsRequired(true).HasMaxLength(30);
+            //[Required, MaxLength(30)] sur Name
             entity.HasIndex(e => e.Name).IsUnique(true);
+            //[Index(nameof(Name), IsUnique = true)] placé sur la classe JobEntity
         }
     }
 }
