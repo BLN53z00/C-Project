@@ -1,20 +1,22 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+//using System.ComponentModel.DataAnnotations;
+//using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RPG.DATA
 {
     //[Table("T_PERSONNAGE")]
     public class CharacterEntity : IDbEntity, IDbCarac
     {
+        #region IDbEntity
         //[Key]
         public int Id { get; set; }
 
         public DateTime CreatedAt { get; set; }
-        public string CreatedBy { get; set; }
+        public required string CreatedBy { get; set; } 
 
         public DateTime? UpdatedAt { get; set; }
         public string? UpdatedBy { get; set; }
+        #endregion
 
         //[Required, MaxLength(30)]
         public string Name { get; set; } = "";
@@ -23,7 +25,7 @@ namespace RPG.DATA
         public int HpActual { get; set; }
         public int Energy { get; set; }
 
-        public Characteristic Caracteristics { get; set; } = new();
+        public Characteristic Caracteristics { get; set; } = Characteristic.All(10);
     }
 
 

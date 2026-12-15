@@ -39,10 +39,27 @@ namespace RPG.DATA
             return context.Set<E>().ToList();
         }
 
+        public virtual int Count()
+        {
+            using var context = new RpgDbContext();
+            return context.Set<E>().Count();
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary> 
+        /// <param name="id"></param>
+        /// <returns></returns>
         public virtual E? GetById(int id)
         {
             using var context = new RpgDbContext();
             return context.Set<E>().Find(id);
+        }
+
+        public virtual bool Exists(int id)
+        {
+            using var context = new RpgDbContext();
+            return context.Set<E>().Any(e => e.Id == id);
         }
 
 

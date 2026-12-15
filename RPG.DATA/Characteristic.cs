@@ -14,9 +14,6 @@ namespace RPG.DATA
         public int Wisdom { get; set; } 
         public int Charisma { get; set; }
 
-        public const int ModifierMin = -5;
-        public const int ModifierMax = 5;
-
         // Division entière : 7 donne -2, 15 donne +2
         public static int Modificateur(int valeur) => valeur / 2 - 5;
 
@@ -46,26 +43,29 @@ namespace RPG.DATA
             Charisma = value
         };
 
-        public static void HasModifierRange<E>(ModelBuilder modelbuilder) where E : class IDbCarac
+        public const int ModifierMin = -5;
+        public const int ModifierMax = 5;
+
+        private static readonly string[] Names = 
+        {
+            nameof(Strength),
+            nameof(Dexterity),
+            nameof(Constitution),
+            nameof(Intelligence),
+            nameof(Wisdom),
+            nameof(Charisma)
+        };
+
+        public static void HasModifierRange<E>(ModelBuilder modelbuilder) where E : class, IDbCarac
         {
             var entity = modelbuilder.Entity<E>();
             var table = entity.Metadata.GetTableName();
-            string[] names =
-            {
-                nameof(Characteristic.Strength),
-                nameof(Characteristic.Dexterity),
-                nameof(Characteristic.Constitution),
-                nameof(Characteristic.Intelligence),
-                nameof(Characteristic.Wisdom),
-                nameof(Characteristic.Charisma)
-            };
-
             entity.ToTable(t =>
             {
-                foreach (var name in names)
+                foreach (var name in Names)
                 {
                     t.HasCheckConstraint($"CK_{table}_Carac_{name}",
-                                         $"\"Carac_{name}\" BETWEEN {ModifierMin} AND {ModifierMax}");
+                           $"\"Carac_{name}\" BETWEEN {ModifierMin} AND {ModifierMax}");
                 }
             });
         }
